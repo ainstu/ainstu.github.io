@@ -6,7 +6,7 @@
 <style>
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}body{margin:0}[hidden]{display:none!important}</style>
 <title>Runway Rush</title>
-<meta name="description" content="T台上的割草爽游：走位、冲刺、连杀，三分钟一场秀。 A fashion-runway survivor game: move, dash, chain the kills.">
+<meta name="description" content="从后台到长城，七关自由选。跟着追光走位，冲刺、连击，再挑战无尽加演。 Pick any of seven runways, chase the spotlight and chain combos in endless Encore.">
 <meta name="theme-color" content="#09090B">
 <meta name="author" content="Xihan Zeng">
 <meta name="copyright" content="(c) 2026 Xihan Zeng. All rights reserved.">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="Runway Rush">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="Runway Rush">
-<meta property="og:description" content="T台上的割草爽游：走位、冲刺、连杀，三分钟一场秀。 A fashion-runway survivor game: move, dash, chain the kills.">
+<meta property="og:description" content="从后台到长城，七关自由选。跟着追光走位，冲刺、连击，再挑战无尽加演。 Pick any of seven runways, chase the spotlight and chain combos in endless Encore.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -131,7 +131,14 @@ body{font-family:var(--body);font-weight:400;padding-left:max(16px,var(--sal));p
 #press span{font:700 12px var(--mono);color:#A0783C}
 #press.athub{top:auto;bottom:calc(92px + var(--sab))}
 body:has(#tabSet:not([hidden])) #press.athub{visibility:hidden}
-@media (max-width:519px){#press:not(.athub){top:calc(12px + var(--sat));left:58%;gap:6px;padding:6px 10px 7px}#press:not(.athub) b{font-size:13px}#press:not(.athub) span{font-size:10.5px}#press:not(.athub) small{letter-spacing:.18em}}
+#press:not(.athub){top:auto;bottom:calc(43px + var(--sab));max-width:min(290px,calc(100% - 68px));width:max-content;gap:7px;padding:6px 11px 7px}
+#press:not(.athub) b{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#press:not(.athub) span{font-size:11px}
+#press:not(.athub) small{letter-spacing:.16em}
+@media(max-height:480px){
+  #press:not(.athub){max-width:max(152px,calc(100% - 252px));padding:5px 9px 6px}
+  #press:not(.athub) b{font-size:13px}
+}
 body:has(#lvl:not([hidden])) #press,body:has(#pause:not([hidden])) #press,body:has(#gift:not([hidden])) #press,body:has(#draw:not([hidden])) #press,body:has(#end:not([hidden])) #press,body:has(#stats:not([hidden])) #press{visibility:hidden}
 #press.in{animation:pressIn 3s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes pressIn{0%{opacity:0;transform:translate(-50%,-14px)}10%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
@@ -325,17 +332,15 @@ img.ic{width:clamp(62px,7vw,88px);height:clamp(62px,7vw,88px);margin:-8px 0 -6px
 .lv.sel{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
 .lv.sel i{color:var(--pink)}
 .lv.done em{color:var(--gold)}
-.lv.lock{opacity:.4;cursor:not-allowed}
 .lv i .star{font-style:normal;font-size:.55em;color:var(--gold);margin-left:3px;vertical-align:super;text-decoration:none}
 .hardbtn{display:flex;align-items:center;gap:10px;margin:2px auto 10px;padding:6px 12px;background:none;border:1px dashed rgba(226,194,122,.35);color:var(--muted);font:600 11.5px/1.3 var(--sans,inherit);letter-spacing:.06em;cursor:pointer;border-radius:3px}
 .hardbtn .sw{width:28px;height:14px;border-radius:7px;background:#2c2a31;position:relative;flex:none;transition:background .2s}
 .hardbtn .sw::after{content:'';position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#8a8690;transition:transform .2s,background .2s}
 .hardbtn.on{color:var(--gold);border-color:rgba(226,194,122,.8);background:rgba(226,194,122,.07)}
 .hardbtn.on .sw{background:rgba(226,194,122,.45)}.hardbtn.on .sw::after{transform:translateX(14px);background:var(--gold)}
-.lv.soon{opacity:.38;cursor:default;border-style:dashed}
 .lvls .lv{position:relative;justify-content:flex-start;padding:12px 4px 10px;gap:5px}.lvls .lv b{min-height:2.4em;display:flex;align-items:center;justify-content:center;line-height:1.2}
 .lvls .lv .mk{height:12px;display:flex;align-items:center;justify-content:center}.lvls .lv .mk svg{width:12px;height:12px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.lvls .lv.done .mk svg{stroke:var(--gold)}.lvls .lv.lock .mk svg{stroke:var(--muted)}.lvls .lv .mk .dot{width:6px;height:6px;border-radius:50%;background:var(--pink);font-size:0}
+.lvls .lv.done .mk svg{stroke:var(--gold)}.lvls .lv .mk .dot{width:6px;height:6px;border-radius:50%;background:var(--pink);font-size:0}
 .lvls .lv.enc{padding:10px 14px;gap:14px;justify-content:center}.lvls .lv.enc b{min-height:0;display:block}
 .lv.enc{grid-column:1/-1;flex-direction:row;justify-content:center;gap:14px;padding:10px 14px;background:linear-gradient(100deg,#1a140b,#100d09 60%,#14100a);border-color:rgba(226,194,122,.4);outline-color:rgba(226,194,122,.3)}
 .lv.enc i{font-size:30px;color:var(--gold)}
@@ -343,7 +348,6 @@ img.ic{width:clamp(62px,7vw,88px);height:clamp(62px,7vw,88px);margin:-8px 0 -6px
 .lv.enc em{color:var(--gold)}
 .lv.enc.sel{border-color:var(--gold);border-left:2px dashed var(--gold);box-shadow:none;outline:1px dashed rgba(226,194,122,.9);background:linear-gradient(100deg,#2a2010,#15110b 60%,#1d170d)}
 .lv.enc.sel i{color:var(--gold)}
-.lv.soon em{color:var(--pink)}
 .char.soon{opacity:.45;border-style:dashed;cursor:default;justify-content:flex-start}
 .char.soon .ph{width:96px;height:120px;display:flex;align-items:center;justify-content:center;font:italic 800 46px var(--display);color:#5a5760}
 .ov.ask{z-index:22;background:rgba(9,9,11,.78)}
@@ -404,11 +408,14 @@ img.ic{width:clamp(62px,7vw,88px);height:clamp(62px,7vw,88px);margin:-8px 0 -6px
 #end.lose #endT small{color:var(--muted)}
 .card p.endstory{color:#A9A3AC;font-size:13px;margin:-6px 0 0}
 .card p.endstory:empty{display:none}
-.endstats{display:grid;grid-template-columns:repeat(3,1fr);width:100%;background:linear-gradient(160deg,#1c171f,#110f14);border:1px solid #302b35;outline:1px dashed rgba(237,232,223,.14);outline-offset:-6px;border-radius:3px}
+#end.lose .endstory{color:#F0D7B1;line-height:1.5;text-wrap:balance}
+.endstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;background:linear-gradient(160deg,#1c171f,#110f14);border:1px solid #302b35;outline:1px dashed rgba(237,232,223,.14);outline-offset:-6px;border-radius:3px}
 .endstats>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 4px 14px}
 .endstats>div+div{border-left:1px dashed rgba(237,232,223,.12)}
 .endstats b{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(24px,6vw,32px);line-height:1;color:var(--ink)}
-.endstats span{font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.endstats span{font-size:11px;letter-spacing:.05em;color:#c1b5c2;text-align:center}
+#sD{color:#9debd6}
+@media(max-width:430px){.endstats b{font-size:clamp(18px,5vw,22px)}.endstats span{font-size:10px;letter-spacing:0}}
 .endlook{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .endlbl{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--muted)}
 .loadout{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}
@@ -585,7 +592,7 @@ input[type=range]:focus-visible{outline:2px solid var(--pink);outline-offset:2px
 @keyframes evoSpin{to{--ang:360deg}}
 @media (prefers-reduced-motion:reduce){.up.evo::before{animation:none}}
 .lv.sel,.char.sel{outline:1px dashed rgba(255,61,127,.85);outline-offset:-6px;background:linear-gradient(160deg,#2a1520 0%,#151017 60%,#0f0d11 100%)}
-.lv.lock,.char.lock{outline-color:rgba(237,232,223,.07)}
+.char.lock{outline-color:rgba(237,232,223,.07)}
 .btn{outline:1px dashed rgba(9,9,11,.38);outline-offset:-5px;border-radius:2px}
 .btn.ghost{outline-color:rgba(237,232,223,.22)}
 .btn:focus-visible,.up:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
@@ -598,6 +605,332 @@ input[type=range]:focus-visible{outline:2px solid var(--pink);outline-offset:2px
   .who{left:calc(16px + min(680px,72vw));right:0;top:max(72px,calc(29vh - 100px));transform:none;align-items:center;text-align:center;padding:0 10px}.who b{font-size:22px;white-space:nowrap}}
 @media (pointer:coarse),(max-width:600px){.bar{display:none}body{padding:0}.box{border:0}.kick{letter-spacing:.14em;font-size:9px}}
 @media (pointer:fine){.help .tc{display:none}}
+.seg.hitkit{max-width:100%;flex-wrap:wrap}
+.seg.hitkit button{min-height:34px;padding:6px 7px;font-size:11.5px;letter-spacing:0;flex:1}
+.set:has(>.hitkit){flex-wrap:wrap}
+@media(max-width:420px){.set:has(>.hitkit){flex-direction:column;align-items:stretch;gap:7px}.seg.hitkit{width:100%}.seg.hitkit button{padding:6px 3px}}
+#pause{overflow:hidden;padding:max(10px,var(--sat)) max(12px,var(--sar)) max(10px,var(--sab)) max(12px,var(--sal))}
+#pause .card{box-sizing:border-box;max-height:100%;max-width:470px;min-width:0;overflow:hidden}
+#pause h2,#pause .btns{flex:none}
+#pause .btns{width:100%;max-width:384px;flex-wrap:nowrap}
+#pause .btns .btn{flex:1;min-height:44px;min-width:0;padding:10px 6px;white-space:nowrap}
+#pause .sets{min-height:0;min-width:0;max-width:384px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#pause .set{flex:none;gap:9px}
+#pause .ctl{min-width:0;flex:1;justify-content:flex-end}
+#pause .ctl input{min-width:0;max-width:155px;width:65%}
+#pause .tog{flex:none;min-height:34px}
+#pause .seg{box-sizing:border-box}
+#pause .seg.gfx button{letter-spacing:0;padding:6px 8px;min-height:34px}
+#pause .seg.hitkit button{padding:6px 4px}
+@media(max-width:440px),(max-height:590px){
+  #pause .card{gap:10px;padding:16px 14px}
+  #pause .set{padding:7px 0}
+  #pause h2{font-size:36px}
+  #pause h2 small{font-size:13px;margin-top:6px}
+}
+@media(max-width:440px){
+  #pause .set:has(>.hitkit){flex-direction:column;align-items:stretch}
+  #pause .hitkit{width:100%}
+}
+@media(min-width:560px) and (max-height:550px){
+  #pause .card{display:grid;grid-template-columns:clamp(132px,24%,174px) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:18px 22px;max-width:660px;padding:12px 18px}
+  #pause h2{align-self:end}
+  #pause .btns{grid-column:1;grid-row:2;flex-direction:column;align-self:start}
+  #pause .sets{grid-area:1 / 2 / 3 / 3;max-width:none;max-height:100%;box-sizing:border-box}
+  #pause .set{padding:5px 0}
+  #pause .set:has(>.hitkit){flex-wrap:nowrap}
+  #pause .seg.hitkit{flex:1;min-width:0}
+}
+#menu .hero{position:relative}
+#menu .hero h2 b{color:#ff85a6;font-weight:inherit}
+#menu .hero .kick{font:600 10px var(--mono);letter-spacing:.28em;color:#edd5a1;text-shadow:0 2px 8px #190918}
+#menu .hero .who span{color:#e5d7d7}
+#menu .hero .who em{color:#ff87ac}
+#menu .lookSwitch{position:absolute;top:58%;width:48px;height:48px;transform:translateY(-50%);display:grid;place-items:center;border:0;cursor:pointer;background:none;pointer-events:auto;color:#f7d99d}
+#menu .lookSwitch::after{content:"";width:11px;height:11px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);filter:drop-shadow(0 2px 3px #210c16)}
+#menu .lookSwitch.prev{left:11%}#menu .lookSwitch.prev::after{transform:rotate(-135deg)}
+#menu .lookSwitch.next{right:11%}
+#menu .lookSwitch[hidden]{display:none}#menu .lookSwitch:active{color:white}#menu .lookSwitch:focus-visible{outline:1px solid var(--gold);border-radius:50%}
+@media (min-aspect-ratio:5/4){
+  #menu{background:linear-gradient(90deg,rgba(12,7,14,.83) 0%,rgba(12,7,14,.56) 51%,rgba(12,7,14,.08) 77%,rgba(12,7,14,.24))}
+  #menu .hero,#menu .panel{align-self:flex-start;max-width:56%;margin-left:4%;width:56%}
+  #menu .hero{height:clamp(230px,31vh,295px);padding:24px 0 16px}
+  #menu .hero .who{position:static;align-items:center;text-align:center;padding:0 16px;transform:none}
+  #menu .lookSwitch{top:auto;bottom:24px;transform:none}
+  #menu .lookSwitch.prev{left:13%}#menu .lookSwitch.next{right:13%}
+  #menu .panel{background-color:rgba(14,10,18,.89);border:1px solid rgba(232,199,143,.24)}
+}
+@media (min-aspect-ratio:5/4) and (max-width:1079px){
+  #menu .hero,#menu .panel{width:61%;max-width:61%;margin-left:2%}
+  #menu .hero{height:192px;padding:16px 0 12px}
+  #menu .hero h2{font-size:clamp(29px,5vw,46px)}
+  #menu .lookSwitch{bottom:12px}
+  #menu .lookSwitch.prev{left:4%}#menu .lookSwitch.next{right:4%}
+  #menu .lvls{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #menu .lvls .lv:not(.enc){padding:6px 2px;gap:2px}
+  #menu .lvls .lv:not(.enc) b{min-height:1.6em}
+}
+@media (max-width:620px) and (min-aspect-ratio:5/4){#menu .lookSwitch{display:none}}
+@media (min-aspect-ratio:5/4) and (max-height:600px){
+  #menu .hero{height:150px;padding:8px 0}
+  #menu .hero h2{font-size:30px}
+  #menu .hero .who b{font-size:20px}
+  #menu .panel>.ctabar.ctabar{position:sticky;bottom:0;order:1;padding:8px 0;background:linear-gradient(transparent,#110d14 10%)}
+  #menu .cta{padding:11px}
+}
+@media (max-aspect-ratio:1.2499){
+  #menu .hero{background:linear-gradient(0deg,#100a12e6 0%,#210f1c9c 11%,transparent 25%)}
+  #menu .hero .who{position:relative}
+}
+#menu .panel{border-top-color:rgba(220,178,120,.35);background-image:linear-gradient(180deg,rgba(52,23,40,.32),transparent 225px)}
+#menu .lvls .lv:not(.lock,.enc){background:linear-gradient(145deg,#271c27,#141119 72%)}
+#menu .lvls .lv.sel:not(.enc){background:linear-gradient(150deg,#59203a,#200f1d);box-shadow:inset 0 0 0 1px #f35890,0 4px 16px #be2b5b22}
+#menu .lvls .lv.sel:not(.enc) i{color:#ff94b8}
+#menu .card p.lvd{color:#bcb2ba}
+#menu .cta{background:linear-gradient(106deg,#e9c990,#fff0da 42%,#fae1bb 78%,#d9b57e);color:#261421}
+#menu .cta:active{background:#fff1e3}
+@media (max-width:430px){
+  #menu .lvls .lv:not(.enc){padding:10px 4px 8px;gap:3px}
+  #menu .lvls .lv:not(.enc) b{min-height:1.8em}
+  #menu .panel{gap:10px}
+}
+@media (max-height:700px) and (max-aspect-ratio:5/4){
+  #menu .hero{padding-top:calc(14px + var(--sat));padding-bottom:9px}
+  #menu .hero h2{margin-top:12px;font-size:30px}
+  #menu .hero .who b{font-size:21px}
+  #menu .hero .who{gap:0}
+}
+#menu .lvls{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#menu .lvls .lv,#menu .lvls .lv.enc{grid-column:auto;flex-direction:column;gap:3px;padding:9px 2px 7px;justify-content:space-between;align-items:center}
+#menu .lvls .lv.enc i{font-size:22px;line-height:1}
+#menu .lvls .lv b,#menu .lvls .lv.enc b{display:flex;align-items:center;min-height:1.55em;line-height:1.18;letter-spacing:0}
+#menu .lvls .lv.enc .mk,#menu .lvls .star{color:var(--gold);font-size:12px}
+#menu .lvls .lv .mk .dot{background:#83717e;width:5px;height:5px}
+#menu .lvls .lv.sel .mk .dot{background:var(--pink);box-shadow:0 0 7px #ff5f99}
+#menu .lvls .lv:focus-visible{outline:2px solid #fff1cf;outline-offset:-4px}
+#menu .routeMeta{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;letter-spacing:.03em;font-size:12px;color:#c5afbb}
+#menu #stageInfo{color:#efd3a5}
+#menu .lvd{margin-top:-4px;font-size:13px;line-height:1.55;text-wrap:pretty}
+#menu .hardbtn:not([hidden]){font:600 12px/1.5 var(--body);padding:8px 12px;margin:0;min-height:40px;color:#eed3a2}
+@media(max-width:700px),(min-aspect-ratio:5/4) and (max-width:1099px){
+  #menu .lvls{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #menu .lvls .lv,#menu .lvls .lv.enc{padding:6px 2px 5px;gap:2px}
+  #menu .lvls .lv i,#menu .lvls .lv.enc i{font-size:19px}
+  #menu .lvls .lv b,#menu .lvls .lv.enc b{font-size:12.5px}
+}
+@media(max-width:350px){#menu .routeMeta,#menu .lvls .lv b,#menu .lvls .lv.enc b{font-size:11.5px}}
+@media(max-height:710px) and (max-aspect-ratio:1.2499){
+  #menu .hero{height:46vh;min-height:242px}
+  #menu .panel{padding-top:8px;gap:7px}
+  #menu .purse b{font-size:21px}
+  #menu .lvls .lv:not(.enc),#menu .lvls .lv.enc{padding:5px 2px;gap:2px}
+  #menu .lvls .lv:not(.enc) b,#menu .lvls .lv.enc b{min-height:1.3em}
+  #menu .lvls .lv .mk{height:10px}
+  #menu .cta{padding:12px}
+  #menu .lvd{font-size:12px;line-height:1.45;margin:0}
+}
+@media(max-height:480px) and (min-aspect-ratio:5/4){
+  #menu .hero{height:clamp(102px,31vh,136px);padding:6px 0}
+  #menu .hero h2{font-size:25px;margin:3px 0}
+  #menu .hero h2 small.cn{display:none}
+  #menu .hero .who{gap:1px}
+  #menu .hero .who b{font-size:18px}
+  #menu .hero .who span{font-size:11px}
+  #menu .lookSwitch{bottom:0}
+  #menu .panel{padding-top:6px;gap:6px}
+  #menu .purse b{font-size:19px}
+  #menu .lvls .lv:not(.enc),#menu .lvls .lv.enc{padding:4px;gap:3px;min-height:44px;display:grid;grid-template-columns:auto 1fr;justify-items:center;align-content:center}
+  #menu .lvls .lv i,#menu .lvls .lv.enc i{font-size:16px;grid-row:1/3}
+  #menu .lvls .lv:not(.enc) b,#menu .lvls .lv.enc b{font-size:11px;line-height:1.08;min-height:0}
+  #menu .lvls .lv .mk{height:7px;grid-column:2}
+  #menu .routeMeta{font-size:11px}
+  #menu .lvd{max-width:100%;font-size:12px;margin:0;line-height:1.35}
+  #menu .panel>.ctabar.ctabar{margin:0;padding:6px 0}
+}
+@media(max-height:610px) and (max-aspect-ratio:1.2499){
+  #menu .hero{height:43.5vh}
+  #menu .hero h2{font-size:26px}
+  #menu .hero .who span{font-size:11px}
+  #menu .ctabar{padding-top:6px}
+}
+@media(max-height:480px) and (min-aspect-ratio:5/4) and (max-width:710px){
+  #menu .lvls .lv:not(.enc),#menu .lvls .lv.enc{position:relative;display:flex;justify-content:center;gap:1px;padding:3px 1px}
+  #menu .lvls .lv .mk{position:absolute;right:6px;top:6px}
+  #menu .lvls .lv .mk .dot{display:none}
+  #menu .lvls .lv i,#menu .lvls .lv.enc i{font-size:14px}
+  #menu .lvls .lv b,#menu .lvls .lv.enc b{overflow-wrap:normal}
+}
+@media(max-width:650px),(max-height:540px){
+  #lvl{padding:max(10px,var(--sat)) max(12px,var(--sar)) max(10px,var(--sab)) max(12px,var(--sal))}
+  #lvl .card{width:100%;max-width:510px;gap:12px}
+  #lvl .lvh{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:28px!important}
+  #lvl .lvh small{margin:0 0 0 8px;gap:6px}
+  #lvl .lvh .pk{font-size:13px;letter-spacing:.12em}
+  #lvl .lvh .lvleft{margin:0;padding:2px 5px;letter-spacing:0}
+  #lvl .lvslots{letter-spacing:.02em;gap:13px;margin:0;font-size:10px}
+  #lvl .lvslots span{gap:5px}
+  #lvl .lvslots .sl{gap:3px}
+  #lvl .lvslots .sl i{width:5px;height:5px}
+  #lvl .ups{gap:9px}
+  #lvl .up{grid-template-columns:48px minmax(0,1fr);gap:5px 10px;padding:14px 12px;min-height:96px}
+  #lvl .up::after{width:5px;height:5px;top:6px;left:6px}
+  #lvl .up .k{grid-column:1;grid-row:1/3;align-self:center}
+  #lvl .up:not(.evo) .k{margin-bottom:15px}
+  #lvl .up .ring{width:44px;height:44px}
+  #lvl .up .n{grid-column:2;grid-row:1;font-size:17px;line-height:1.2;column-gap:5px;white-space:normal;align-self:end;overflow-wrap:anywhere}
+  #lvl .up .t{font-size:10px;letter-spacing:.04em;padding:1px 4px}
+  #lvl .up .l{position:absolute;top:calc(50% + 22px);left:12px;width:48px;justify-content:center;gap:4px}
+  #lvl .up .pips i{width:6px;height:6px}
+  #lvl .up .nw{text-align:center;padding:1px;letter-spacing:.04em}
+  #lvl .up .d{grid-row:2;grid-column:2;line-height:1.4;color:#c8c0c8;font-size:13px;align-self:start;overflow-wrap:anywhere}
+  #lvl .up .evoh{margin-top:3px}
+  #lvl .lvbtns{gap:7px}
+  #lvl .lvbtns .btn{white-space:normal;font-size:13px;letter-spacing:.02em;line-height:1.2;min-height:44px;padding:8px 4px}
+}
+@media(max-width:365px),(max-width:650px) and (max-height:680px){
+  #lvl .card{gap:9px}
+  #lvl .ups{gap:7px}
+  #lvl .up{gap:4px 8px;min-height:85px;padding:11px 10px}
+  #lvl .up .l{left:10px}
+  #lvl .up .n{font-size:16px}
+  #lvl .up .d{font-size:12px}
+  #lvl .lvbtns .btn{font-size:12px}
+}
+@media(min-width:520px) and (max-height:540px){
+  #lvl .card{display:grid;max-width:960px;grid-template-columns:auto 1fr;gap:9px 12px}
+  #lvl .lvh{font-size:24px!important}
+  #lvl .lvh .pk{font-size:12px}
+  #lvl .lvslots{justify-content:end;gap:10px}
+  #lvl .ups,#lvl .lvbtns,#lvl .lvkb{grid-column:1/-1}
+  #lvl .ups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  #lvl .up{padding:12px 10px;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:7px 6px;min-height:138px}
+  #lvl .up .k,#lvl .up:not(.evo) .k{grid-row:1;margin:0}
+  #lvl .up .ring,#lvl .up .k>.ic{width:33px;height:33px}
+  #lvl .up .n{font-size:15px;align-self:center;column-gap:3px}
+  #lvl .up .t{font-size:9px;padding:1px 3px}
+  #lvl .up .l{position:static;grid-row:2;grid-column:1/-1;justify-self:center}
+  #lvl .up .d{grid-row:3;grid-column:1/-1;font-size:12px;line-height:1.32}
+  #lvl .up.evo .d{grid-row:2/4}
+  #lvl .lvbtns .btn{min-height:38px;max-width:180px}
+}
+#menu .ctabar{gap:8px}
+#menu .ctabar .cta{min-width:0;flex:1 1 auto;max-width:324px}
+#openPlan{pointer-events:auto;flex:0 0 clamp(84px,24%,112px);min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;color:#fbe2b7;font:800 14px var(--body);letter-spacing:.04em;background:#211821;border:1px solid #a68a60;border-radius:2px;cursor:pointer}
+#openPlan:active,#openPlan:hover{background:#3b2831}
+#openPlan .ic{display:block;width:23px;height:23px;margin:0;stroke:currentColor}
+#openPlan.chosen{border-color:#ff7da9;background:#311624;color:#ffb2cb}
+#openPlan.chosen img.ic{width:31px;height:31px}
+#plan{margin:auto;color:var(--ink);text-align:left;background:linear-gradient(155deg,#301e2a,#15121a 38%,#110f15);padding:0;width:min(456px,calc(100% - 24px));max-width:calc(100% - var(--sal) - var(--sar) - 18px);max-height:calc(100% - var(--sat) - var(--sab) - 16px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border:1px solid #7f6354;border-radius:4px;box-shadow:0 22px 90px #07060b}
+#plan::backdrop{background:rgba(6,4,10,.78)}
+.planSheet{padding:20px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#plan header,.planLine{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#plan h2{font:900 24px/1.24 var(--body);margin:4px 0 0;letter-spacing:.09em}
+html[lang=en] #plan h2{font:italic 800 30px/1.1 var(--display);letter-spacing:0}
+#planClose{font:300 28px/1 var(--body);height:44px;width:44px;color:#eadcd3;background:none;border:0;cursor:pointer;align-self:start;margin:-6px -8px 0 0}
+#plan small{font:600 11px/1.3 var(--mono),var(--body);letter-spacing:.08em;color:#e9c891}
+#plan #planLook{color:#fc8eb2;text-transform:uppercase}
+#plan .planLine b{font-size:14px;color:#fff0e6}
+#plan p{font:500 12px/1.55 var(--body);color:#d1c4ca;margin:5px 0 0;overflow-wrap:anywhere}
+.planRecipe{border-block:1px dashed #735d58;padding:12px 0}
+#planPath{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr);text-align:center;font-size:13px;margin:7px -4px}
+#planPath div{display:flex;align-items:center;flex-direction:column;gap:5px;align-self:start;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
+#planPath span{color:#baa7ac;font:700 15px var(--mono)}
+#planPath .ic,#planGrid .ic{width:38px;height:38px;margin:0}
+#planPath .ic{border-radius:50%;background:#211622;border:1px solid #ac5677}
+#planPath div:nth-child(3) .ic{border-color:#71b6af}
+#planPath div:last-child{color:#f0ce90}
+#planPath div:last-child .ic{border-color:#e6bc72;box-shadow:0 0 15px #fec36d36;background:#433127;stroke:var(--gold)}
+#planPath svg.ic,#planGrid svg.ic{padding:6px;box-sizing:border-box}
+#planGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+#planGrid button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;position:relative;cursor:pointer;color:#ecdfdc;background:#221d26;border:1px solid #403642;min-height:70px;border-radius:3px;font:700 12px/1.17 var(--body);text-align:center;padding:4px 2px;overflow-wrap:anywhere}
+#planGrid button:hover{border-color:#b98190}
+#planGrid [aria-pressed=true]{background:#441d31;border-color:#ff6699;color:#ffd7e5;box-shadow:inset 0 0 0 1px #ff6699}
+#planGrid [aria-pressed=true]::after{content:'✓';position:absolute;top:4px;right:6px;font-size:13px;color:#ff92b6}
+#plan #planTip{margin:0;min-height:3.1em}
+#planTip b{color:#ffabca}
+#planTip span{display:block;color:var(--gold)}
+#planSave{min-width:0;padding:12px;font-size:15px;background:linear-gradient(106deg,#e9c990,#fff0da 44%,#fae1bb 82%,#d9b57e);color:#261421}
+#plan button:focus-visible,#openPlan:focus-visible{outline:2px solid #fff6d9;outline-offset:1px}
+#lvl .up .evoh.lastSlot{color:#ffacbb}
+@media(max-width:380px),(max-height:690px){
+  .planSheet{gap:9px;padding:13px}
+  #planGrid{gap:5px;margin-top:6px}
+  #planGrid button{font-size:11px;min-height:55px;padding:3px 1px}
+  #planPath{font-size:11px;margin:5px -3px}
+  #planGrid .ic,#planPath .ic{width:30px;height:30px}
+  #plan p{font-size:11px;line-height:1.4}
+  .planRecipe{padding:7px 0}
+  #planSave{padding:10px}
+}
+@media(min-width:520px) and (max-height:550px){
+  #plan{width:min(720px,calc(100% - 32px))}
+  .planSheet{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);column-gap:18px;align-items:center}
+  .planChoice{grid-column:2;grid-row:1/5}
+  #planClose{order:-1;margin:-4px 0 0 -8px}
+  #plan header{justify-content:flex-start}
+}
+@media (max-width:350px),(max-height:350px){
+  .planSheet{gap:6px;padding:10px}
+  #plan h2,html[lang=en] #plan h2{font-size:21px}
+  #plan .planLine b{font-size:12px}
+  #plan small{font-size:10px;letter-spacing:.04em}
+  .planRecipe{padding:5px 0}
+  #planPath{margin:4px 0}
+  #planPath div{gap:3px}
+  #planGrid button{min-height:50px}
+  #planPath .ic,#planGrid .ic{height:26px;width:26px}
+  #planGrid{gap:4px}
+  #planGrid [aria-pressed=true]::after{font-size:11px;right:3px;top:1px}
+  #planSave{min-height:42px;font-size:14px;padding:7px}
+}
+.dashbtn.perfect{opacity:.96;color:#c5fff2;background:radial-gradient(circle at 50% 45%,#1b514bde,#0a2422df);box-shadow:inset 0 0 0 3px #a0ffde,0 0 18px #65fddb63}
+.dashbtn.perfect::before{background:#96ffe3}
+#end .badges:empty{display:none}
+@media(max-width:520px),(max-height:670px){
+  #end .btns{width:min(100%,330px);flex-wrap:nowrap;justify-self:center;gap:9px}
+  #end .btn{font-size:15px;min-width:0;flex:1;padding:10px 5px;min-height:44px;letter-spacing:.04em}
+  #end .badges{margin-top:0;gap:5px}
+  #end .badges span{font-size:10px;letter-spacing:.08em;padding:4px 7px}
+  #endK{font-size:12px;letter-spacing:.2em}
+}
+@media(max-height:670px){
+  #end{padding:max(10px,var(--sat)) max(12px,var(--sar)) max(10px,var(--sab)) max(12px,var(--sal))}
+  #end .endcard{gap:10px}
+  #endT{font-size:clamp(36px,8vh,50px)}
+  #endT small{font-size:13px}
+  #end .sequin{font-size:44px}
+  #end .endstats>div{padding:10px 2px}
+  #end .endstory{margin:0;font-size:12px;line-height:1.4}
+  #endB{gap:7px 11px}
+  #endB .ic{width:23px;height:23px}
+}
+@media(min-width:540px) and (max-height:570px){
+  #end .endcard{display:grid;grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr);max-width:800px;gap:10px clamp(18px,4vw,42px)}
+  #endK{grid-area:1/1;align-self:end}
+  #endT{grid-area:2/1;font-size:clamp(32px,6.3vw,58px)}
+  #endS{grid-area:3/1;justify-self:center;max-width:36ch}
+  #end .endreward{grid-area:4/1;align-self:start;gap:2px}
+  #end .endstats{grid-area:1/2}
+  #end .endstats b{font-size:clamp(19px,3.4vw,26px)}
+  #end .endstats span{letter-spacing:0;font-size:10px}
+  #endB{grid-area:2/2}
+  #endBadges{grid-area:3/2}
+  #end .btns{grid-area:4/2}
+  #endPress,#endLog{grid-column:1/-1}
+}
+@media(min-width:540px) and (max-height:365px){
+  #end .endcard{row-gap:6px}
+  #end .sequin{font-size:36px}
+  #endT small{margin-top:6px}
+  #end .endtot{font-size:11px;letter-spacing:.04em}
+  #end .endstats>div{padding:7px 2px}
+  #endB .ic{width:21px;height:21px}
+  #endB .lo{gap:2px}
+  #end .badges span{padding:2px 5px}
+}
+@media(max-width:520px),(max-height:570px){
+  #endB:has(.lo:nth-child(8):last-child){display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,286px);justify-self:center}
+}
 </style>
 </head>
 <body>
@@ -625,11 +958,14 @@ input[type=range]:focus-visible{outline:2px solid var(--pink);outline-offset:2px
   <div class="veil" id="veil" aria-hidden="true"></div>
   <div class="doors" id="doors" aria-hidden="true"><i></i><i></i></div>
   <div class="ov" id="menu"><div class="topbtns"><button class="langbtn" id="setBtn" aria-label="设置" data-en-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7zM19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4z"/></svg></button><button class="langbtn" id="langBtn" aria-label="语言 / Language">EN</button></div><div class="card hub">
-    <div class="hero"><div><p class="kick">FASHION WEEK<span class="kx"> · SAISON 01</span></p><h2>Runway Rush<small class="cn" data-en="">秀场狂潮</small></h2></div>
-      <div class="who"><b id="whoN"></b><span id="whoP"></span></div></div>
+    <div class="hero"><div><p class="kick">FASHION WEEK<span class="kx"> · SAISON 01</span></p><h2>Runway <b>Rush</b><small class="cn" data-en="">秀场狂潮</small></h2></div>
+      <button type="button" class="lookSwitch prev" id="prevLook" aria-label="上一个已拥有的角色" data-en-label="Previous owned look"></button>
+      <button type="button" class="lookSwitch next" id="nextLook" aria-label="下一个已拥有的角色" data-en-label="Next owned look"></button>
+      <div class="who" aria-live="polite"><b id="whoN"></b><span id="whoP"></span></div></div>
     <div class="panel">
     <div class="purse"><span><span data-en="Sequins">亮片</span><b id="coins">0</b></span><i></i><span><span data-en="Best">最佳</span><em id="bestRec">还没走过</em></span></div>
-    <div class="lvls" id="lvls" aria-label="选择关卡" data-en-label="Choose a level"></div>
+    <div class="routeMeta"><span id="seasonCount"></span><span id="stageInfo" aria-live="polite"></span></div>
+    <div class="lvls" id="lvls" role="group" aria-label="选择关卡" data-en-label="Choose a level"></div>
     <p class="lvd" id="lvd"></p>
     <button class="hardbtn" id="hardBtn" hidden><i class="sw"></i><span id="hardTxt"></span></button>
     <div class="tabs" role="tablist"><button class="tab on" data-tab="chars" data-en="Looks">角色</button><button class="tab" data-tab="box" data-en="Jewels">首饰盒</button><button class="tab" data-tab="perm" data-en="Wardrobe">衣橱加成</button><button class="tab" data-tab="dex" data-en="Guide">图鉴</button><button class="tab" data-tab="set" data-en="Settings">设置</button></div>
@@ -637,7 +973,7 @@ input[type=range]:focus-visible{outline:2px solid var(--pink);outline-offset:2px
     <div class="jbox" id="tabBox" hidden></div>
     <div class="perms" id="tabPerm" hidden></div>
     <div id="tabDex" hidden style="display:flex;flex-direction:column;gap:12px;align-items:center">
-    <p class="howto" data-en="Weapons fire on their own; you move and dash. Dashing makes you briefly untouchable, so you can cut through crowds. Level a weapon to Lv4 and pair it with its passive to evolve it. Every level ends with a boss: beat it to finish the show and open the next level. Every run earns sequins, win or lose, for new looks and permanent upgrades; later levels pay more.">武器会自动出手，你负责走位和冲刺。冲刺时短暂无敌，可以穿过人群。武器升到 Lv4，配上对应被动就能进化。每关最后都有 Boss 登场，击倒它才算谢幕，并解锁下一关。每局结束都会得到亮片，用来解锁角色和永久加成，输了也有；越往后的关卡给得越多。</p>
+    <p class="howto" data-en="Your weapons fire automatically. Move through the gold spotlight and score KOs there to speed up waves. Stay on a mint camera mark for 3 seconds to fill half your pose meter. Dash when the dash ring turns mint to recover up to 5 HP and gain 18 pose charge. Open Plan before the show to see your evolution and pin a side weapon. All seven stages are open. Beat each boss to unlock Couture on that stage. Spend sequins on new looks and permanent upgrades.">武器会自动攻击。在金色追光圈内击倒来宾能提前换波。在青绿色机位站满 3 秒，定格能量补充一半。冲刺标记变成薄荷绿时冲刺，触发精准闪避，回复最多 5 点生命，获得 18 点定格能量。开秀前点「搭配」查看进化条件、预选副武器。七关都能直接挑战。击败每关的 Boss，解锁该关高定难度。亮片可用来解锁角色和永久加成。</p>
     <div class="dexbody" id="dexBody"></div>
     </div>
     <div class="sets" id="tabSet" hidden>
@@ -645,7 +981,7 @@ input[type=range]:focus-visible{outline:2px solid var(--pink);outline-offset:2px
       <div class="set"><span><b data-en="Graphics">画质</b><span class="d" data-en="Saver runs smoother; Ultra is sharpest, with the most effects">省电更流畅，极高最清晰、特效最多</span></span><span class="seg gfx" role="group"><button data-g="0" data-en="Saver">省电</button><button data-g="1" data-en="Medium">中</button><button data-g="2" data-en="High">高</button><button data-g="3" data-en="Ultra">极高</button></span></div>
       <div class="set"><span><b data-en="Music">音乐</b></span><span class="ctl"><input type="range" data-a="mus" min="0" max="100" step="5" aria-label="音乐音量" data-en-label="Music volume"><button class="tog" data-t="musOn" aria-label="音乐开关" data-en-label="Music on/off"></button></span></div>
       <div class="set"><span><b data-en="Effects">音效</b></span><span class="ctl"><input type="range" data-a="vol" min="0" max="100" step="5" aria-label="音效音量" data-en-label="Effects volume"><button class="tog" data-t="sfxOn" aria-label="音效开关" data-en-label="Effects on/off"></button></span></div>
-      <div class="set"><span><b data-en="Hit sound">打击音效</b><span class="d" data-en="How landing a hit sounds; ▶ plays a sample">命中敌人时的声音，▶ 试听</span></span><span class="seg hitkit" role="group"><button data-k="crisp" data-en="Crisp">清脆</button><button data-k="sparkle" data-en="Sparkle">闪亮</button><button data-k="punch" data-en="Punch">有力</button><button data-k="classic" data-en="Classic">原版</button><button data-k="demo" aria-label="试听" data-en-label="Play a sample">▶</button></span></div>
+      <div class="set"><span><b data-en="Hit sound">打击音效</b><span class="d" data-en="How landing a hit sounds; ▶ plays a sample">命中敌人时的声音，▶ 试听</span></span><span class="seg hitkit" role="group"><button data-k="runway" data-en="Runway">秀场</button><button data-k="crisp" data-en="Crisp">清脆</button><button data-k="sparkle" data-en="Sparkle">闪亮</button><button data-k="punch" data-en="Punch">有力</button><button data-k="classic" data-en="Classic">原版</button><button data-k="demo" aria-label="试听" data-en-label="Play a sample">▶</button></span></div>
       <div class="set"><span><b data-en="Level-up cards pop up">升级卡自动弹出</b><span class="d" data-en="Off: tap LEVEL UP (or press Enter) when you're ready to pick">关：准备好了再点「升级」（或按回车）挑选</span></span><button class="tog" data-o="lvAuto"></button></div>
       <div class="set"><span><b data-en="Screen shake">屏幕震动</b><span class="d" data-en="Shake when hit and on explosions">受击、爆炸时的画面抖动</span></span><button class="tog" id="optShake" data-o="shake"></button></div>
       <div class="set"><span><b data-en="Show FPS">显示帧数</b><span class="d" data-en="Runs at your screen's refresh rate: 120 fps on a 120 Hz screen">游戏按屏幕刷新率运行，120Hz 屏幕就是 120&nbsp;帧</span></span><button class="tog" data-o="fps"></button></div>
@@ -655,8 +991,27 @@ input[type=range]:focus-visible{outline:2px solid var(--pink);outline-offset:2px
       <div class="set"><span><b data-en="Reset save">重置存档</b><span class="d" data-en="Erase sequins, unlocks and records; can't be undone">清空亮片、解锁和纪录，无法恢复</span></span><button class="tog warn" id="optReset" data-en="Reset">重置</button></div>
       <p class="ver" id="ver"></p>
     </div>
-    <div class="ctabar"><button class="btn cta" id="startBtn" data-en="START">开秀</button></div>
+    <div class="ctabar"><button id="openPlan" type="button" aria-haspopup="dialog" aria-controls="plan"><span id="planPin" aria-hidden="true"></span><span data-en="Plan">搭配</span></button><button class="btn cta" id="startBtn" data-en="START">开秀</button></div>
   </div></div></div>
+  <dialog id="plan" aria-labelledby="planName">
+    <div class="planSheet">
+      <header><div><small id="planLook"></small><h2 id="planName" data-en="Styling room">秀前搭配</h2></div>
+        <button type="button" id="planClose" aria-label="取消" data-en-label="Cancel">×</button>
+      </header>
+      <section class="planRecipe">
+        <div class="planLine"><b data-en="Evolution">主武器进化</b><small id="planStage"></small></div>
+        <div id="planPath"></div>
+        <p data-en="Once paired, see the card within 3 picks.">集齐后，接下来三次升级内必出主武器进化卡。</p>
+      </section>
+      <section class="planChoice">
+        <div class="planLine"><b data-en="First upgrade">首轮选卡</b><small data-en="Optional">自由预选</small></div>
+        <p data-en="Pin a card to your first hand.">预选一件副武器，首轮升级时可选。</p>
+        <div id="planGrid" role="group" aria-label="预选副武器" data-en-label="Pick a side weapon"></div>
+      </section>
+      <p id="planTip" aria-live="polite"></p>
+      <button type="button" class="btn" id="planSave" data-en="Save for this look">保存这套搭配</button>
+    </div>
+  </dialog>
   <div class="ov ask" id="ask" hidden role="dialog" aria-modal="true"><div class="card"><p id="askT"></p><div class="btns"><button class="btn ghost" id="askNo" data-en="Cancel">取消</button><button class="btn" id="askYes">解锁</button></div></div></div>
   <div class="ov ask" id="cust" hidden role="dialog" aria-modal="true"><div class="card"><h2 class="custh" id="custN"></h2>
     <div class="sets" style="width:100%"><div class="set"><span><b data-en="Style">款式</b></span><span class="seg" id="styles" role="group"><button data-style="a">A</button><button data-style="b">B</button></span></div><div class="set"><span><b data-en="Skin tone">肤色</b></span><div class="skins" id="skins" role="group" aria-label="肤色" data-en-label="Skin tone"></div></div></div>
@@ -678,7 +1033,7 @@ input[type=range]:focus-visible{outline:2px solid var(--pink);outline-offset:2px
       <div class="set"><span><b data-en="Music">音乐</b></span><span class="ctl"><input type="range" data-a="mus" min="0" max="100" step="5" aria-label="音乐音量" data-en-label="Music volume"><button class="tog" data-t="musOn" aria-label="音乐开关" data-en-label="Music on/off"></button></span></div>
       <div class="set"><span><b data-en="Effects">音效</b></span><span class="ctl"><input type="range" data-a="vol" min="0" max="100" step="5" aria-label="音效音量" data-en-label="Effects volume"><button class="tog" data-t="sfxOn" aria-label="音效开关" data-en-label="Effects on/off"></button></span></div>
       <div class="set"><span><b data-en="Graphics">画质</b></span><span class="seg gfx" role="group"><button data-g="0" data-en="Saver">省电</button><button data-g="1" data-en="Medium">中</button><button data-g="2" data-en="High">高</button><button data-g="3" data-en="Ultra">极高</button></span></div>
-      <div class="set"><span><b data-en="Hit sound">打击音效</b></span><span class="seg hitkit" role="group"><button data-k="crisp" data-en="Crisp">清脆</button><button data-k="sparkle" data-en="Sparkle">闪亮</button><button data-k="punch" data-en="Punch">有力</button><button data-k="classic" data-en="Classic">原版</button><button data-k="demo" aria-label="试听" data-en-label="Play a sample">▶</button></span></div>
+      <div class="set"><span><b data-en="Hit sound">打击音效</b></span><span class="seg hitkit" role="group"><button data-k="runway" data-en="Runway">秀场</button><button data-k="crisp" data-en="Crisp">清脆</button><button data-k="sparkle" data-en="Sparkle">闪亮</button><button data-k="punch" data-en="Punch">有力</button><button data-k="classic" data-en="Classic">原版</button><button data-k="demo" aria-label="试听" data-en-label="Play a sample">▶</button></span></div>
       <div class="set"><span><b data-en="Screen shake">屏幕震动</b></span><button class="tog" data-o="shake"></button></div>
       <div class="set rowbuzz"><span><b data-en="Vibration">手机振动</b></span><button class="tog" data-o="buzz"></button></div>
     </div>
@@ -689,7 +1044,7 @@ input[type=range]:focus-visible{outline:2px solid var(--pink);outline-offset:2px
     <p class="endkick" id="endK"></p>
     <h2 id="endT"></h2><p id="endS" class="endstory"></p>
     <div class="endreward"><div class="sequin">+<b id="endEarn">0</b></div><span class="endtot" id="endTot"></span></div>
-    <div class="endstats"><div><b id="sT"></b><span data-en="Time">用时</span></div><div><b id="sK"></b><span data-en="Kills">击倒</span></div><div><b id="sC"></b><span data-en="Best combo">最高连击</span></div><b id="sL" hidden></b></div>
+    <div class="endstats"><div><b id="sT"></b><span data-en="Time">用时</span></div><div><b id="sK"></b><span data-en="Kills">击倒</span></div><div><b id="sC"></b><span data-en="Best combo">最高连击</span></div><div><b id="sD"></b><span data-en="Perfect">精准闪避</span></div><b id="sL" hidden></b></div>
     <div class="loadout" id="endB"></div>
     <div class="badges" id="endBadges"></div><div class="endpress" id="endPress" hidden></div><div class="endlog" id="endLog" hidden></div>
     <div class="btns"><button class="btn ghost" id="hubBtn" data-en="Backstage">回后台</button><button class="btn" id="againBtn">再走一场</button></div>
@@ -706,7 +1061,7 @@ input[type=range]:focus-visible{outline:2px solid var(--pink);outline-offset:2px
 <script src="vendor/UnrealBloomPass.js"></script>
 <script src="js/game.min.js"></script>
 
-<script>if(location.protocol==='https:'&&'serviceWorker' in navigator)addEventListener('load',()=>{const sw=navigator.serviceWorker,had=!!sw.controller;sw.register('sw.js').catch(()=>{});
-  sw.addEventListener('controllerchange',()=>{if(!had)return;const go=()=>{const m=document.getElementById('menu');if(!m||!m.hidden)location.reload();else setTimeout(go,3000)};go()})})</script>
+<script>if(location.protocol==='https:'&&'serviceWorker' in navigator)addEventListener('load',()=>{const sw=navigator.serviceWorker,had=!!sw.controller;sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+  sw.addEventListener('controllerchange',()=>{if(!had)return;const go=()=>{const m=document.getElementById('menu');if((!m||!m.hidden)&&!document.getElementById('plan')?.open)location.reload();else setTimeout(go,3000)};go()})})</script>
 </body>
 </html>
